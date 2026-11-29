@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-cream font-body text-ink text-[1.0625rem] leading-relaxed antialiased;
+  }
+  h1, h2, h3, h4 { @apply font-heading font-bold text-ink leading-tight; }
+  :focus-visible { @apply outline outline-4 outline-offset-2 outline-ink rounded-lg; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  /* Sticker-style surface: thick soft outline + chunky bottom edge */
+  .chunky {
+    @apply rounded-4xl border-2 border-ink/15 bg-white;
+    box-shadow: 0 5px 0 0 rgba(52, 64, 84, 0.12);
+  }
+  .chunky-hover {
+    @apply transition-transform duration-200 hover:-translate-y-1;
+  }
+
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border-2 border-ink/20 px-6 py-2.5 font-heading text-base font-semibold text-ink transition-all duration-150 active:translate-y-[3px];
+  }
+  .btn-primary { @apply bg-ocean hover:bg-[#7cc2e0]; box-shadow: 0 4px 0 0 #4A9BBE; }
+  .btn-primary:active { box-shadow: 0 1px 0 0 #4A9BBE; }
+  .btn-sun { @apply bg-sun hover:bg-[#ffdf8a]; box-shadow: 0 4px 0 0 #E8B93F; }
+  .btn-sun:active { box-shadow: 0 1px 0 0 #E8B93F; }
+  .btn-leaf { @apply bg-leaf hover:bg-[#b9e0a1]; box-shadow: 0 4px 0 0 #86BA68; }
+  .btn-leaf:active { box-shadow: 0 1px 0 0 #86BA68; }
+  .btn-white { @apply bg-white hover:bg-ocean-light; box-shadow: 0 4px 0 0 rgba(52,64,84,.15); }
+  .btn-white:active { box-shadow: 0 1px 0 0 rgba(52,64,84,.15); }
+  .btn-alert { @apply border-rose-deep bg-rose-deep text-white hover:bg-[#9c2f2f]; box-shadow: 0 4px 0 0 #7d2424; }
+  .btn-alert:active { box-shadow: 0 1px 0 0 #7d2424; }
+  .btn-sm { @apply min-h-[40px] px-4 py-1.5 text-sm; }
+
+  .container-page { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .section { @apply py-14 sm:py-20; }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+}
+
+@media print {
+  header, footer, .no-print { display: none !important; }
+  body { background: #fff !important; }
+  .chunky { box-shadow: none !important; }
+}

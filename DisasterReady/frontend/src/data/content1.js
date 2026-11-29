@@ -1,0 +1,241 @@
+/**
+ * Educational content, part 1 (floods, earthquakes, cyclones, landslides, heatwaves).
+ * Written in plain English from general NDMA / IMD style public-safety guidance.
+ * MUST be reviewed against the official documents before release (see PROGRESS.md, Stage 4).
+ * Quiz format: { q, options[4], answer: index, why }
+ */
+export const content1 = {
+  floods: {
+    keyMessage: "Never walk or drive through floodwater.",
+    understand: {
+      what: "A flood happens when water covers land that is normally dry. A river flood rises slowly over days. A flash flood arrives within hours, often after very heavy rain.",
+      why: "Too much water arrives in one place, faster than the ground, drains and rivers can carry it away.",
+      causes: ["Heavy or non-stop rain", "Rivers overflowing their banks", "Water released from dams, or a broken embankment", "Storm surge and heavy rain from cyclones", "Blocked drains and building over natural water paths in cities"],
+      effects: ["People, animals and vehicles can be swept away", "Homes, roads, crops and electricity are damaged", "Water and food become dirty and can spread illness", "Families may have to leave home for many days"],
+      areas: ["Assam and the Brahmaputra valley", "Bihar and the Ganga plains", "West Bengal", "Odisha river deltas and coast", "Kerala", "Parts of Tamil Nadu, Andhra Pradesh and Gujarat", "Big cities with poor drainage during heavy rain"],
+      how: ["Heavy rain falls, or a dam or river overflows", "Water spills over its banks and runs across land and roads", "Water rises in streets and homes, sometimes very fast"],
+    },
+    warning: {
+      note: "Some floods give days of notice. Flash floods can come with very little warning, especially in hills and near rivers.",
+      signs: ["Heavy-rain or flood alerts from IMD or your local authority", "Rivers, streams or drains rising fast or turning muddy", "Water entering low-lying streets", "Announcements about water being released from a dam", "Sudden loud noise of rushing water in a stream or dry riverbed"],
+    },
+    before: [
+      { title: "Get ready", items: ["Find out if your home or school is in a flood-prone area.", "Find the nearest higher ground and the safest way to reach it.", "Practise your family plan so everyone knows where to go."] },
+      { title: "Supplies", items: ["Keep your emergency kit where you can reach it quickly.", "Store drinking water and ready-to-eat food.", "Keep important papers in waterproof covers."] },
+      { title: "Protect your home and family", items: ["Move valuables and electrical items to higher places.", "Know where your main electricity switch is.", "Plan for children, older people, anyone who needs help, and pets."] },
+      { title: "Watch for alerts", items: ["Check IMD and Sachet alerts when heavy rain is expected.", "Keep a battery radio, and a charged phone with a power bank.", "Write down emergency contacts, including 112."] },
+    ],
+    during: [
+      { text: "Move to higher ground early when you are told to, or when water starts to rise. Do not wait.", key: true },
+      { text: "Never walk, swim or drive through floodwater. Fast water can knock you down, and vehicles can be swept away.", key: true },
+      { text: "Stay away from bridges and low roads covered by water." },
+      { text: "Keep away from electric poles, wires and anything electrical near water. Switch off the main power only if the switch is dry and you are not standing in water." },
+      { text: "Listen to the radio or official alerts, and follow evacuation orders." },
+      { text: "Take your emergency kit and help children and older people." },
+      { text: "If you are trapped, go to the highest safe floor or roof, signal for help and call 112. Do not go into the water to look for help." },
+    ],
+    after: [
+      { title: "Returning safely", items: ["Go home only when the authorities say it is safe.", "Stay out of floodwater. It can hide sharp objects, open drains and dirt.", "Keep away from damaged buildings and fallen wires.", "Do not use switches or electrical appliances until an electrician has checked them."] },
+      { title: "Water, food and health", items: ["Drink only safe water: bottled, boiled or treated as health authorities advise.", "Throw away food that touched floodwater.", "Wear boots and gloves when cleaning. Watch out for snakes and insects.", "Wash hands often with soap and safe water.", "See a doctor for injuries, fever, vomiting or loose motions."] },
+      { title: "Helping others", items: ["Check on neighbours, older people and children if it is safe.", "Call 112 or the local authorities for people who need rescue. Do not enter deep water yourself."] },
+    ],
+    never: ["Walk, swim or drive through floodwater", "Touch electric wires, switches or appliances while wet or standing in water", "Drink floodwater or eat food that touched it", "Ignore an evacuation order or go back for belongings during the flood", "Go to watch the flood or take selfies near fast water", "Let children play in floodwater"],
+    checklist: ["I know my nearest higher ground and the route to it", "Emergency kit is packed and easy to reach", "Drinking water and ready-to-eat food are stored", "Documents are in waterproof covers", "Phone is charged and a power bank is ready", "Family meeting point is agreed", "I know where the main electricity switch is", "I check IMD and Sachet alerts in heavy rain"],
+    quiz: [
+      { q: "You see floodwater covering a road. What should you do?", options: ["Drive through it slowly", "Walk across if it looks shallow", "Turn around and find another way", "Follow the car in front"], answer: 2, why: "Floodwater can be deeper and faster than it looks, and can hide holes. Never walk or drive through it." },
+      { q: "Which water is safe to drink after a flood?", options: ["Water standing in the street", "Tap water without checking it", "Rainwater from the ground", "Bottled, boiled or treated water"], answer: 3, why: "Floodwater mixes with dirt and waste. Use only bottled, boiled or treated water." },
+      { q: "You are in water and see sparks near a switch. What is safest?", options: ["Touch the switch to turn it off", "Leave the water, stay away and get an electrician or the authorities", "Splash water on the sparks", "Plug in a fan"], answer: 1, why: "Water and electricity are a deadly mix. Get out of the water, stay away, and ask for expert help." },
+      { q: "When should you move to higher ground?", options: ["Only when water enters the house", "As soon as you are told to, or when water starts to rise", "After taking photographs", "When water reaches the roof"], answer: 1, why: "Moving early keeps you safe. Floods can rise very fast." },
+      { q: "What should you do with food that touched floodwater?", options: ["Wash it and eat it", "Cook it well and eat it", "Throw it away", "Dry it in the sun"], answer: 2, why: "Floodwater can carry germs that washing or cooking may not remove." },
+    ],
+    related: ["cyclones", "landslides", "tsunamis"],
+  },
+
+  earthquakes: {
+    keyMessage: "When the ground shakes: Drop, Cover and Hold On.",
+    understand: {
+      what: "An earthquake is sudden shaking of the ground. It can last from a few seconds to a minute or more.",
+      why: "Deep underground, huge slabs of rock called plates keep pushing against each other. When the stress builds up and the rock suddenly slips, the energy shakes the ground.",
+      causes: ["Movement of the Earth's plates along cracks called faults", "The Indian plate pushing north into the Eurasian plate, which also builds the Himalayas", "Other causes, such as volcanoes, are less common in India"],
+      effects: ["Weak buildings, bridges and walls can fall", "Falling objects and broken glass can injure people", "It can set off landslides, fires, gas leaks and, near the sea, tsunamis", "Roads, water pipes, electricity and phone lines can be damaged"],
+      areas: ["The Himalayan belt, including Jammu and Kashmir, Himachal Pradesh and Uttarakhand", "North-East India", "The Kutch region of Gujarat", "The Andaman and Nicobar Islands", "India is divided into earthquake zones, and a large part of the country has some risk"],
+      how: ["Rock plates press against each other and stress builds up", "The rock suddenly slips along a fault", "Shaking waves travel through the ground to the surface"],
+    },
+    warning: {
+      note: "Earthquakes cannot be predicted. There is usually no warning, so being prepared all the time is the best protection.",
+      signs: ["There is no reliable sign before a big earthquake", "A small shake can sometimes be followed by a bigger one, so treat every shake seriously", "After a big earthquake, aftershocks are common"],
+    },
+    before: [
+      { title: "Prepare", items: ["Learn Drop, Cover and Hold On and practise it at home and school.", "Find the safest spots in each room, such as under a sturdy table away from windows.", "Know two ways out of every room and building."] },
+      { title: "Secure your home", items: ["Fix tall, heavy furniture like cupboards and bookshelves to the wall.", "Keep heavy things on low shelves.", "Move beds away from windows and heavy hanging items.", "Learn how to switch off electricity, water and gas.", "Ask a qualified engineer whether your building is built to earthquake-safe standards."] },
+      { title: "Supplies and family", items: ["Keep your emergency kit ready.", "Agree on a family meeting point outside.", "Save emergency contacts, including 112.", "Plan for children, older people and pets."] },
+      { title: "Stay informed", items: ["Learn about earthquake risk in your area from your state authority.", "Keep a battery radio for news after a quake."] },
+    ],
+    during: [
+      { text: "DROP down onto your hands and knees.", key: true },
+      { text: "COVER your head and neck under a sturdy table or desk. If there is none, cover your head with your arms next to an inside wall, away from windows.", key: true },
+      { text: "HOLD ON to the table leg and move with it until the shaking stops.", key: true },
+      { text: "Stay where you are. Do not run outside while the ground is shaking." },
+      { text: "Stay away from windows, mirrors, heavy furniture and anything that can fall." },
+      { text: "Do not use lifts." },
+      { text: "Outdoors: move to an open area away from buildings, trees, streetlights and wires, then Drop, Cover and Hold On." },
+      { text: "In a vehicle: stop in a clear place away from bridges, flyovers and wires, and stay inside until the shaking stops." },
+      { text: "Near the coast, if the shaking was strong or long, move to higher ground right after it stops." },
+    ],
+    after: [
+      { title: "Right after the shaking", items: ["Expect aftershocks. Drop, Cover and Hold On each time.", "Check yourself and others for injuries. Give first aid if you know how, and call 112 for serious injuries.", "Leave damaged buildings carefully by the stairs and stay out until experts say they are safe.", "Keep away from broken glass and fallen wires."] },
+      { title: "Gas, fire and utilities", items: ["If you smell gas, open windows, leave, and do not use switches, matches or lighters.", "Switch off the main electricity and gas only if it is safe to do so.", "Use text messages instead of calls where you can, to keep phone lines free."] },
+      { title: "Helping safely", items: ["Do not enter damaged buildings to look for people. Tell the rescuers where they are.", "Listen to the radio and follow instructions from the authorities."] },
+    ],
+    never: ["Run outside or onto balconies while the ground is shaking", "Use a lift during or right after an earthquake", "Rely on a doorway for cover. Use one only if it is very close and you know it is strongly supported. A sturdy table is better cover", "Light a match, candle or switch if you smell gas", "Go back into a damaged building", "Spread rumours or unverified predictions"],
+    checklist: ["I have practised Drop, Cover and Hold On", "Tall furniture is fixed to the walls", "Heavy items are on low shelves", "I know the safe spot in each room", "I know how to switch off electricity, water and gas", "Emergency kit is ready", "Family meeting point outside is agreed", "Emergency contacts, including 112, are saved"],
+    quiz: [
+      { q: "What should you do when an earthquake starts and you are indoors?", options: ["Run outside", "Use the lift", "Drop, Cover and Hold On under a sturdy table", "Stand next to a window"], answer: 2, why: "Drop, Cover and Hold On protects your head and body from falling objects." },
+      { q: "Why should you avoid lifts during an earthquake?", options: ["They may stop working and trap you", "They are too slow", "They are too expensive", "There is no reason"], answer: 0, why: "Power can fail and lifts can get stuck. Use stairs after the shaking stops." },
+      { q: "Can scientists predict exactly when an earthquake will happen?", options: ["Yes, days ahead", "Yes, by watching animals", "No, so we must always be prepared", "Only in India"], answer: 2, why: "Earthquakes cannot be predicted, which is why preparing in advance matters." },
+      { q: "You are outdoors when the ground shakes. Where should you go?", options: ["Next to a tall building", "Under a tree", "Under an electric pole", "An open area away from buildings, trees and wires"], answer: 3, why: "Things can fall from buildings, trees and poles. Open ground is safest." },
+      { q: "After the main shaking stops, what should you expect?", options: ["No more shaking", "Aftershocks", "A cyclone", "Nothing at all"], answer: 1, why: "Aftershocks are common. Drop, Cover and Hold On each time." },
+      { q: "You smell gas after an earthquake. What should you do?", options: ["Light a candle to see", "Open windows, leave, and avoid switches and flames", "Turn on the fan", "Carry on cooking"], answer: 1, why: "A spark can set off leaking gas. Get out and keep flames and switches away." },
+    ],
+    related: ["tsunamis", "landslides", "building-fires"],
+    extra: "dch",
+  },
+
+  cyclones: {
+    keyMessage: "Follow official cyclone alerts. Go to a shelter when you are told to.",
+    understand: {
+      what: "A cyclone is a huge spinning storm that forms over warm sea water. It brings very strong winds, heavy rain and high sea waves.",
+      why: "Warm sea water makes moist air rise and form giant storm clouds. The spinning of the Earth makes these clouds swirl. The storm grows stronger while it stays over warm water.",
+      causes: ["Very warm sea water", "Moist air rising quickly and forming thunderclouds", "The Earth's spin makes the storm rotate", "It weakens after reaching land, but can still do great damage"],
+      effects: ["Strong winds break trees, poles, roofs and weak houses", "Heavy rain causes floods and landslides", "A storm surge pushes sea water onto the coast", "Electricity, phone lines, roads and boats are damaged"],
+      areas: ["East coast: Odisha, West Bengal, Andhra Pradesh, Tamil Nadu and Puducherry", "West coast: Gujarat, Maharashtra, Goa, Karnataka and Kerala", "The Andaman and Nicobar Islands"],
+      how: ["Warm sea water heats the air above it", "Moist air rises and forms a spinning storm", "The storm moves toward the coast with wind, rain and high waves"],
+    },
+    warning: {
+      note: "Cyclones are tracked by satellites and radar, so official warnings usually come well ahead. Always follow IMD and your local authority.",
+      signs: ["IMD cyclone watch, alert and warning bulletins", "IMD colour-coded warnings: yellow means be aware, orange means be prepared, red means take action", "Rough sea, rising wind and heavy rain", "Announcements from the district authority, by radio or loudspeaker"],
+    },
+    before: [
+      { title: "Prepare", items: ["Find your nearest cyclone shelter and the route to it.", "Practise your family plan.", "Fishing families: do not go to sea after a warning and follow harbour instructions."] },
+      { title: "Secure your home", items: ["Repair loose roof sheets, doors and windows.", "Trim weak tree branches near the house.", "Tie down or bring in loose things like pots, boards and bicycles."] },
+      { title: "Supplies", items: ["Keep your emergency kit, drinking water and dry food ready.", "Charge phones and power banks.", "Keep a torch, battery radio, medicines and documents in waterproof covers."] },
+      { title: "Stay informed", items: ["Check IMD bulletins and alerts on Sachet.", "Save emergency contacts, including 112.", "Follow evacuation orders from the authorities."] },
+    ],
+    during: [
+      { text: "If the authorities tell you to evacuate, go to the cyclone shelter right away.", key: true },
+      { text: "Stay indoors in a strong building. Keep away from windows and glass doors.", key: true },
+      { text: "Close doors and windows. Stay in a small inner room if you can." },
+      { text: "Switch off electricity and gas if you are told to, or if water enters your home." },
+      { text: "Listen to the radio for updates." },
+      { text: "If the wind suddenly drops, do not go outside. It may be the calm centre of the storm, and strong winds will return.", key: true },
+      { text: "Stay away from the coast, beaches and rivers." },
+    ],
+    after: [
+      { title: "Wait for the all-clear", items: ["Stay inside until officials say the cyclone has passed and it is safe.", "Return home only after official clearance.", "Keep away from fallen wires, broken trees and damaged buildings."] },
+      { title: "Health and water", items: ["Drink only safe water, boiled or treated.", "Avoid floodwater.", "Get medical help for injuries."] },
+      { title: "Help and report", items: ["Check on neighbours, especially older people.", "Report damaged roads, wires and buildings to the authorities.", "Do not go sightseeing in affected areas."] },
+    ],
+    never: ["Go to the beach or coast to watch the storm", "Step outside when the wind suddenly drops", "Ignore or delay an evacuation order", "Shelter under trees, hoardings or weak sheds", "Go fishing or out to sea after a warning", "Touch fallen electric wires", "Trust unverified messages. Use official sources"],
+    checklist: ["I know my nearest cyclone shelter and the route", "Emergency kit is ready", "Phones and power banks are charged", "Torch and radio have spare batteries", "Doors and windows are checked", "Loose objects are tied down or inside", "Drinking water and dry food are stored", "Documents are in waterproof covers"],
+    quiz: [
+      { q: "Which sources should you trust for cyclone warnings?", options: ["Forwarded messages", "IMD and local authorities", "Rumours", "Anyone on social media"], answer: 1, why: "Use official sources such as IMD and your district authority." },
+      { q: "The wind suddenly stops during a cyclone. What should you do?", options: ["Go outside to check", "Stay inside. The storm may return", "Go to the beach", "Drive home"], answer: 1, why: "The calm may be the eye of the cyclone. Strong winds come back from the other side." },
+      { q: "Where is the safest place at home in strong winds?", options: ["Next to a large window", "On the roof", "A small inner room away from windows", "Under a tree"], answer: 2, why: "Windows can break and things fly through the air. Keep away from glass." },
+      { q: "When can you return home after a cyclone?", options: ["As soon as rain slows", "When officials say it is safe", "When you feel like it", "At night"], answer: 1, why: "Wait for official clearance. Hidden dangers remain, like wires and weak buildings." },
+      { q: "What is a storm surge?", options: ["Sea water pushed onto land by cyclone winds", "A kind of rain", "A wave caused by an earthquake", "A strong wind on land"], answer: 0, why: "A storm surge can flood coastal areas far from the shore. It is different from a tsunami." },
+    ],
+    related: ["floods", "tsunamis", "thunderstorms-lightning"],
+  },
+
+  landslides: {
+    keyMessage: "If you see warning signs on a slope, move away right away.",
+    understand: {
+      what: "A landslide is when soil, rocks and mud slide down a slope. It can be slow or very fast.",
+      why: "Water makes soil heavy and slippery. Steep slopes cannot hold it any more. Shaking from earthquakes, or cutting into slopes, can also set it off.",
+      causes: ["Heavy or long-lasting rain that soaks the soil", "Earthquakes", "Cutting slopes for roads and buildings", "Cutting trees, whose roots hold soil together", "Blocked or missing drains"],
+      effects: ["Houses and roads can be buried or blocked", "People can be hurt or trapped", "Villages can get cut off", "Rivers can get blocked and flood downstream"],
+      areas: ["Himalayan states such as Uttarakhand, Himachal Pradesh, Sikkim and Jammu and Kashmir", "The hills of North-East India", "The Western Ghats, such as Kerala, Karnataka, Maharashtra and the Nilgiris in Tamil Nadu", "Parts of the Eastern Ghats"],
+      how: ["Heavy rain soaks a steep slope", "The soil gets heavy and loses its grip", "Soil and rocks slide down, sometimes without much notice"],
+    },
+    warning: {
+      note: "Some landslides happen suddenly, but many give signs first. Take every sign seriously.",
+      signs: ["New cracks in the ground, roads, walls or floors", "Trees, poles or fences leaning or tilting", "Doors and windows suddenly sticking", "New springs, wet patches or muddy water coming out of a slope", "A stream suddenly turning muddy, or its water level suddenly dropping", "A rumbling sound, or small rocks and soil falling", "Heavy-rain alerts for hill areas"],
+    },
+    before: [
+      { title: "Know your area", items: ["Find out if your home is on or near a steep slope or an old landslide path.", "Learn the safe route and a safe place away from slopes.", "Ask local experts before building on a slope."] },
+      { title: "Protect your home", items: ["Keep drains and channels clear so water flows away from slopes.", "Do not block natural streams.", "Tell your local authority about new cracks or leaning trees.", "Plant grass and trees on slopes when experts advise it."] },
+      { title: "Supplies and plan", items: ["Keep your emergency kit and documents ready.", "Agree on a family meeting point on safe, stable ground.", "Save emergency contacts, including 112."] },
+      { title: "Watch alerts", items: ["Follow IMD heavy-rainfall warnings.", "Be ready to leave during long, heavy rain.", "Follow instructions from the local authority."] },
+    ],
+    during: [
+      { text: "If you are told to leave, or you see warning signs, go at once to a safe place away from the slope.", key: true },
+      { text: "Move out of the slide's path, to the side or to higher, stable ground. Do not run down the valley ahead of it.", key: true },
+      { text: "Listen for unusual sounds like rumbling or cracking trees." },
+      { text: "Do not cross bridges or streams if mud or rocks are coming." },
+      { text: "If you cannot escape, curl into a tight ball and protect your head.", key: true },
+      { text: "Stay away from roads below steep slopes during heavy rain." },
+      { text: "Warn your neighbours and call 112." },
+    ],
+    after: [
+      { title: "Stay safe", items: ["Stay away from the slide area. More soil and rocks can fall.", "Do not go back home until officials say it is safe.", "Avoid damaged roads and bridges.", "Watch for flooding downstream, because slides can block streams."] },
+      { title: "Helping safely", items: ["Tell rescuers about trapped people. Do not walk onto the slide.", "Check on neighbours from a safe place.", "Give first aid for injuries and call 112."] },
+      { title: "Recovery", items: ["Ask a qualified expert to check your home and slope.", "Repair drains and replant the slope so water can flow away safely."] },
+    ],
+    never: ["Stay near a slope during heavy rain after being told to leave", "Ignore new cracks, leaning trees or muddy streams", "Walk or drive under steep slopes in heavy rain", "Go onto a slide area to watch or help. More may fall", "Go back for belongings", "Cross a stream with fast, muddy water"],
+    checklist: ["I know if my home is near a steep slope", "I know the safe route and safe place", "Drains near my home are kept clear", "Emergency kit is ready", "I check heavy-rain alerts", "Family meeting point is agreed", "I know the warning signs", "Emergency contacts are saved"],
+    quiz: [
+      { q: "Which of these is a landslide warning sign?", options: ["New cracks in the ground", "A clear blue sky", "A cool breeze", "Birds singing"], answer: 0, why: "New cracks, leaning trees and muddy streams can be signs of ground that is starting to move." },
+      { q: "Which weather often sets off landslides?", options: ["Heavy or long rain", "Light fog", "Bright sunshine", "A cold wind"], answer: 0, why: "Rain soaks into slopes and makes soil heavy and slippery." },
+      { q: "If a landslide is coming, where should you move?", options: ["Down the valley", "Toward the slope", "Out of its path, to higher stable ground", "Into a river"], answer: 2, why: "Get out of the path of the slide, to the side or to higher ground." },
+      { q: "Why should you stay away from the area after a landslide?", options: ["More soil and rocks can fall", "Photographs are banned", "It is boring", "It will be cleaned right away"], answer: 0, why: "A slope that has slid once can slide again." },
+      { q: "What can reduce landslide risk near your home?", options: ["Cutting soil from the slope", "Blocking streams", "Keeping drains clear", "Removing all plants"], answer: 2, why: "Clear drains carry water away. Cutting slopes or removing plants makes them weaker." },
+    ],
+    related: ["floods", "earthquakes", "cyclones"],
+  },
+
+  heatwaves: {
+    keyMessage: "Drink water often, stay cool, and get urgent help for suspected heatstroke.",
+    understand: {
+      what: "A heatwave is a long spell of dangerously hot weather, much hotter than normal for that place. IMD issues heatwave warnings.",
+      why: "Hot, dry air sits over a region for days with little rain and few clouds, so the temperature keeps climbing.",
+      causes: ["Hot, dry winds from the land", "Little rain and few clouds", "A late monsoon", "Cities holding heat in concrete and roads"],
+      effects: ["Heat exhaustion and heatstroke", "Dehydration, which means the body loses too much water", "Water and electricity shortages", "Hardship for crops, animals and outdoor workers", "Higher risk for children, older people, pregnant women and people who work outside"],
+      areas: ["North, central and western India, such as Rajasthan, Delhi, Uttar Pradesh, Madhya Pradesh, Gujarat, Punjab and Haryana", "Vidarbha in Maharashtra", "Parts of Odisha, Telangana and Andhra Pradesh"],
+      how: ["The sun heats dry land for many days", "Hot air stays trapped, with no rain", "The body cannot cool down fast enough and becomes ill"],
+    },
+    warning: {
+      note: "Heatwaves can be forecast. IMD issues heat alerts ahead of time, so check them in hot months.",
+      signs: ["IMD heat alerts and colour-coded warnings", "Hot, dry winds and temperatures much higher than usual", "Advisories from your local authority", "Feeling very tired, dizzy or thirsty"],
+    },
+    before: [
+      { title: "Prepare", items: ["Check IMD forecasts in the hot months.", "Plan outdoor work and travel for early morning or evening.", "Know where to find shade, water and cool places nearby."] },
+      { title: "Home and supplies", items: ["Keep ORS packets, drinking water and a thermometer at home.", "Use curtains or shades, and keep rooms ventilated.", "Keep light, loose cotton clothes ready."] },
+      { title: "Family", items: ["Plan how you will check on older people, babies and anyone who is ill.", "Teach children to drink water often.", "Plan shade and fresh water for pets."] },
+    ],
+    during: [
+      { text: "Drink water often, even if you are not thirsty.", key: true },
+      { text: "Stay indoors in the hottest part of the day, roughly noon to 3 pm.", key: true },
+      { text: "Wear light-coloured, loose cotton clothes. Cover your head with a cloth, cap or umbrella." },
+      { text: "Take ORS, lassi, torani (rice water), lemon water or buttermilk. Avoid alcohol, tea, coffee and fizzy drinks." },
+      { text: "Rest in the shade. Avoid heavy work outdoors. Wear footwear when you go out, and avoid cooking in the hottest hours. If you must cook, open doors and windows." },
+      { text: "Never leave children or pets in a parked vehicle.", key: true },
+      { text: "If someone may have heatstroke, call 112 at once and start cooling them while you wait.", key: true },
+    ],
+    after: [
+      { title: "Recover", items: ["Keep drinking fluids and resting for a day or two.", "Watch for symptoms coming back.", "Return to normal activity slowly."] },
+      { title: "Help others", items: ["Check on neighbours and older people.", "See a doctor if someone does not recover quickly.", "Share shade and clean drinking water with people who work outdoors."] },
+    ],
+    never: ["Leave children or pets in a parked car", "Wait until you feel thirsty to drink", "Do hard exercise or work outdoors at midday", "Ignore dizziness, headache or confusion", "Give drinks to someone who is unconscious or very confused", "Treat suspected heatstroke at home. It is an emergency"],
+    checklist: ["ORS packets are at home", "Water bottles are ready", "Light cotton clothes and a cap or umbrella are ready", "I know cool places nearby", "I check IMD heat alerts", "I have a plan to check on older neighbours", "Outdoor work is planned for early morning", "Pets have shade and water"],
+    quiz: [
+      { q: "Which is a sign of heatstroke that needs urgent help?", options: ["Confusion, fainting and very hot skin", "A little thirst", "Sneezing", "Itchy eyes"], answer: 0, why: "Heatstroke is an emergency. Call 112 and start cooling the person." },
+      { q: "What should you do first if someone may have heatstroke?", options: ["Give them tea", "Let them sleep", "Call 112 and begin cooling them", "Send them for a run"], answer: 2, why: "Heatstroke can be life-threatening. Get urgent medical help and cool the person while you wait." },
+      { q: "When should you avoid going out during a heatwave?", options: ["Early morning", "Around noon to 3 pm", "Late evening", "At night"], answer: 1, why: "The sun and heat are strongest in the middle of the day." },
+      { q: "Is it safe to leave a child in a parked car for a few minutes?", options: ["Yes, with the windows open slightly", "Yes, in the shade", "No, never", "Only for five minutes"], answer: 2, why: "A parked car heats up very fast. Children and pets must never be left inside." },
+      { q: "Which drinks help most in the heat?", options: ["Fizzy drinks", "Water, ORS or buttermilk", "Alcohol", "Very strong coffee"], answer: 1, why: "Water and ORS replace what the body loses. Alcohol and fizzy drinks can make dehydration worse." },
+      { q: "How often should you drink water in a heatwave?", options: ["Only when thirsty", "Often, even if not thirsty", "Only with meals", "Once a day"], answer: 1, why: "By the time you feel thirsty, your body may already be short of water." },
+    ],
+    related: ["droughts", "forest-fires", "thunderstorms-lightning"],
+    extra: "heat",
+  },
+};

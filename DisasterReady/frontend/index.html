@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="DisasterReady: a friendly, cartoon-based guide to disaster awareness and preparedness in India. Be Aware. Be Prepared. Stay Safe." />
+    <meta name="theme-color" content="#69B7D8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+    <title>DisasterReady | Be Aware. Be Prepared. Stay Safe.</title>
+    <script>
+      // Safety net: if the app crashes and leaves a blank page, print the error on the page so it can be reported.
+      (function () {
+        function show(msg) {
+          var root = document.getElementById('root');
+          if (!root || root.hasChildNodes()) return;
+          var box = document.createElement('div');
+          box.setAttribute('role', 'alert');
+          box.style.cssText = 'max-width:680px;margin:40px auto;padding:20px;font-family:system-ui,sans-serif;background:#fff;border:3px solid #344054;border-radius:20px';
+          var h = document.createElement('h1'); h.textContent = 'DisasterReady could not start'; h.style.marginTop = '0';
+          var p = document.createElement('p'); p.textContent = 'Please copy the message below and report it. In an emergency call 112.';
+          var pre = document.createElement('pre'); pre.style.whiteSpace = 'pre-wrap'; pre.textContent = msg;
+          box.appendChild(h); box.appendChild(p); box.appendChild(pre); root.appendChild(box);
+        }
+        window.addEventListener('error', function (e) { setTimeout(function () { show((e.error && e.error.stack) || e.message); }, 50); });
+        window.addEventListener('unhandledrejection', function (e) { setTimeout(function () { show(String((e.reason && e.reason.stack) || e.reason)); }, 50); });
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
