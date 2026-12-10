@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+body { @apply bg-[#FAFBF9] text-[#263445]; }
+@layer components {
+  .card { @apply rounded-3xl p-6 shadow-sm; }
+  .btn { @apply rounded-full bg-teal-700 px-5 py-2 font-semibold text-white hover:bg-teal-800; }
+}
