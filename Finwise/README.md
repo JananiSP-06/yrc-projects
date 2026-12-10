@@ -34,7 +34,7 @@ All pages are open from the menu at any time. There is no forced order.
 
 **Backend** (`backend/`, optional)
 - Java 17, Spring Boot 3.5 (Spring Web, Spring Data JPA)
-- MySQL (via `mysql-connector-j`)
+- PostgreSQL (via `the PostgreSQL JDBC driver`)
 
 **Design:** soft pastel palette (mint `#DFF3E4`, sky `#E5F1FF`, lavender `#EEE9FF`, pale yellow `#FFF4D6`, off-white `#FAFBF9`, navy text `#263445`), rounded cards and buttons, light theme only.
 
@@ -88,7 +88,7 @@ finwise/
 
 ### Where data lives
 - **In the browser (localStorage):** challenge ticks, best scores, a random participant ID.
-- **In MySQL (only if the backend runs):** each finished full quiz, scam activity and simulator run, stored with the random ID, activity name, score and time. No names, emails or financial details are collected.
+- **In PostgreSQL (only if the backend runs):** each finished full quiz, scam activity and simulator run, stored with the random ID, activity name, score and time. No names, emails or financial details are collected.
 - Only a quiz taken with **both filters on "All"** counts towards the awareness score and is sent to the backend.
 
 ---
@@ -101,9 +101,9 @@ finwise/
 | Node.js | 18 or newer | `node -v` |
 | Java | 17 or newer | `java -version` |
 | Maven | 3.8 or newer | `mvn -v` |
-| MySQL server | any recent version, running | `mysql --version` |
+| PostgreSQL | any recent version, running, with an empty database named `finwise` (`createdb finwise`) | `psql --version` |
 
-Java, Maven and MySQL are only needed for the optional backend.
+Java, Maven and PostgreSQL are only needed for the optional backend.
 
 ### Step 1: Start the frontend (required)
 ```bash
@@ -114,27 +114,25 @@ npm run dev
 Open **http://localhost:5173**. Every activity works from here.
 
 ### Step 2: Start the backend (optional, in a second terminal)
-Make sure MySQL is running first.
+Make sure PostgreSQL is running first.
 
 macOS or Linux:
 ```bash
 cd finwise/backend
-export DB_USER=root
-export DB_PASSWORD=your_mysql_password
+export DB_USER=postgres
+export DB_PASSWORD=your_postgres_password
 mvn spring-boot:run
 ```
 
 Windows PowerShell:
 ```powershell
 cd finwise\backend
-$env:DB_USER="root"
-$env:DB_PASSWORD="your_mysql_password"
+$env:DB_USER="postgres"
+$env:DB_PASSWORD="your_postgres_password"
 mvn spring-boot:run
 ```
 
-The server starts on **port 8080**. It creates the `finwise` database and the `result` table by itself (`createDatabaseIfNotExist=true`, `ddl-auto=update`). Keep both terminals open.
-
-If your MySQL root user has no password, leave `DB_PASSWORD` unset. The default user is `root` with an empty password, set in `application.properties`.
+The server starts on **port 8080** and creates the `result` table by itself (`ddl-auto=update`). Keep both terminals open. Settings come from `DB_URL`, `DB_USER`, `DB_PASSWORD` and `PORT`, with local defaults in `application.properties`.
 
 ### Step 3: Check it works
 1. Finish the scam activity at **Spot the scam**.
@@ -184,7 +182,7 @@ Validation: `participant` must match `[a-z0-9]{6,20}`, `activity` must be `quiz`
 |---|---|
 | `npm install` fails | Node older than 18. Upgrade Node. |
 | Blank page or red error in terminal | Run `npm run build` to see TypeScript errors, then fix or report them. |
-| `mvn` fails with a database or connection error | MySQL is not running, or `DB_USER` and `DB_PASSWORD` are wrong. |
+| `mvn` fails with a database or connection error | PostgreSQL is not running, or `DB_USER` and `DB_PASSWORD` are wrong. |
 | Port 8080 or 5173 already in use | Stop the other program, or change the port. |
 | Participation panel shows "unavailable" | Backend not running, or the frontend was not started with `npm run dev` (the proxy is development only). |
 | Progress disappeared | Browser data was cleared, or a different browser or device was used. |
@@ -207,3 +205,9 @@ Validation: `participant` must match `[a-z0-9]{6,20}`, `activity` must be `quiz`
 - RBI financial education: https://www.rbi.org.in/financialeducation/Home.aspx
 - National Centre for Financial Education: https://ncfe.org.in/
 - National Cyber Crime Reporting Portal: https://cybercrime.gov.in/ (helpline **1930**)
+
+---
+
+## 11. Deploying on Render
+
+The backend includes a `Dockerfile` for Render. Frontend: Static Site, root `frontend`, build `npm install && npm run build`, publish `dist`, plus a rewrite from `/api/*` to the backend's `/api/*`. Backend: Web Service, language Docker, root `backend`, environment variables `DB_URL` (JDBC format), `DB_USER`, `DB_PASSWORD`. Free Render Postgres databases expire after 30 days.
