@@ -9,7 +9,7 @@ export default function Emergency() {
   const [reqs, setReqs] = useState([]);
   const [offered, setOffered] = useState([]);
   const set = (k, v) => setF((x) => ({ ...x, [k]: v }));
-  const load = () => api.requests().then(setReqs).catch(() => {});
+  const load = () => api.requests().then((r) => setReqs(Array.isArray(r) ? r : [])).catch((e) => say(e.message));
   useEffect(() => { load(); }, []);
 
   async function submit(e) {

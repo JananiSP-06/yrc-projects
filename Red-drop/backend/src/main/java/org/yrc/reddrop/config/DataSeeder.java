@@ -1,6 +1,7 @@
 package org.yrc.reddrop.config;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
@@ -12,6 +13,7 @@ import java.time.LocalDate;
 import java.util.UUID;
 
 /** Sample data so the demo is not empty. Turn off with SEED_DEMO_DATA=false. */
+@Slf4j
 @ConditionalOnProperty(name = "reddrop.seed-demo-data", havingValue = "true", matchIfMissing = true)
 @Component @RequiredArgsConstructor
 class DataSeeder implements CommandLineRunner {
@@ -38,15 +40,19 @@ class DataSeeder implements CommandLineRunner {
                 d.setManageToken(UUID.randomUUID().toString());
                 donors.save(d);
             }
+            log.info("Demo data: added {} sample donors", seed.length);
         }
-        if (camps.count() == 0) {
+        // Camps are dated relative to today. Re-add them when none are upcoming (a database that survives restarts keeps old dates).
+        if (camps.findByCampDateGreaterThanEqualOrderByCampDate(LocalDate.now()).isEmpty()) {
             camp("Youth Red Cross open camp", "Community hall, Old Town", 14, "9:00 am – 3:00 pm");
             camp("College campus drive", "Main auditorium, Lake View Colony", 28, "10:00 am – 4:00 pm");
             camp("Volunteers’ day camp", "Public library lawn, Green Park", 42, "9:30 am – 2:00 pm");
+            log.info("Demo data: added 3 upcoming sample camps");
         }
         if (requests.count() == 0) {
             request("B+", 2, "City hospital, Station Road", "Today", "Planned surgery");
             request("O-", 1, "General hospital, Civil Lines", "Within hours", "Accident case, trauma ward");
+            log.info("Demo data: added 2 sample emergency requests");
         }
     }
 
