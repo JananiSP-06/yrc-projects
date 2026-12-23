@@ -1,0 +1,13 @@
+# Render Blueprint: New > Blueprint, pick your GitHub repo. Then set the secret values in the dashboard.
+services:
+  - type: web
+    name: red-drop
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/camps
+    envVars:
+      - key: REDDROP_ADMIN_PASSWORD
+        sync: false          # you type this in the dashboard
+      - key: SEED_DEMO_DATA
+        value: "true"        # sample donors and camps. Set "false" for a real launch
+      # To keep data permanently, also add DB_URL, DB_USER and DB_PASSWORD in the dashboard (see DEPLOY.md).
